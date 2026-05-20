@@ -30,17 +30,22 @@
     <aside class="admin-sidebar">
       <div class="admin-sidebar__brand">🧮 MathQuest</div>
       <ul class="admin-nav">
-        <li><button type="button" data-panel="dashboard" class="active">Dashboard</button></li>
-        <li><button type="button" data-panel="salas">Salas</button></li>
-        <li><button type="button" data-panel="questoes">Questões</button></li>
-        <li><button type="button" data-panel="ranking">Ranking</button></li>
-        <li><button type="button" data-panel="desempenho">Desempenho</button></li>
+        <li><button type="button" data-panel="dashboard" class="active">📊 Dashboard</button></li>
+        <li><button type="button" data-panel="salas">🏫 Salas</button></li>
+        <li><button type="button" data-panel="questoes">❓ Questões</button></li>
+        <li class="admin-nav__import-item">
+          <a href="/admin/importar" class="admin-nav__import-link">📥 Importar em Massa</a>
+        </li>
+        <li><button type="button" data-panel="ranking">🏆 Ranking</button></li>
+        <li><button type="button" data-panel="desempenho">📈 Desempenho</button></li>
       </ul>
       <p style="margin-top:1.5rem"><a href="/jogar/" style="color:rgba(255,255,255,0.6);font-size:0.85rem">→ Área do aluno</a></p>
       <button type="button" id="btn-logout" class="btn btn--ghost" style="margin-top:1rem;color:rgba(255,255,255,0.7);width:100%">Sair</button>
     </aside>
 
     <main class="admin-main">
+
+      <!-- DASHBOARD -->
       <section class="admin-panel admin-panel--active" data-panel="dashboard">
         <h2>Dashboard</h2>
         <div class="stats-grid">
@@ -49,9 +54,13 @@
           <div class="stat-card"><div class="stat-card__value" id="dash-questoes">0</div><div class="stat-card__label">Questões</div></div>
           <div class="stat-card"><div class="stat-card__value" id="dash-xp">0</div><div class="stat-card__label">XP total</div></div>
         </div>
-        <p class="empty-state">Use o menu para gerenciar salas, questões e acompanhar o ranking.</p>
+        <div class="dashboard-quick-actions">
+          <a href="/admin/importar" class="btn btn--primary">📥 Importar questões em massa</a>
+          <button type="button" data-panel="ranking" class="btn btn--secondary">🏆 Ver ranking ao vivo</button>
+        </div>
       </section>
 
+      <!-- SALAS -->
       <section class="admin-panel" data-panel="salas">
         <h2>Salas / Turmas</h2>
         <div class="admin-toolbar">
@@ -63,19 +72,41 @@
         </table>
       </section>
 
+      <!-- QUESTÕES -->
       <section class="admin-panel" data-panel="questoes">
         <h2>Questões</h2>
         <div class="admin-toolbar">
           <button type="button" id="btn-add-questao" class="btn btn--primary">+ Nova questão</button>
+          <a href="/admin/importar" class="btn btn--secondary">📥 Importar em Massa</a>
+        </div>
+        <div class="questoes-filters">
+          <select id="filter-sala-questoes" class="form-control questoes-filter-select" title="Filtrar por sala">
+            <option value="">Todas as salas</option>
+          </select>
+          <button type="button" id="btn-del-sala-questoes" class="btn btn--danger btn--sm" title="Excluir todas as questões da sala selecionada">
+            🗑 Excluir da sala
+          </button>
+          <button type="button" id="btn-dup-questoes" class="btn btn--secondary btn--sm" title="Duplicar todas as questões visíveis">
+            📋 Duplicar visíveis
+          </button>
         </div>
         <div style="overflow-x:auto">
           <table class="data-table" id="table-questoes">
-            <thead><tr><th>Nível</th><th>Ordem</th><th>Enunciado</th><th>Ações</th></tr></thead>
+            <thead>
+              <tr>
+                <th>Sala</th>
+                <th>Nível</th>
+                <th>Ordem</th>
+                <th>Enunciado</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
             <tbody></tbody>
           </table>
         </div>
       </section>
 
+      <!-- RANKING -->
       <section class="admin-panel" data-panel="ranking">
         <h2>Ranking por sala</h2>
         <div class="form-group sala-select-admin">
@@ -85,6 +116,7 @@
         <div id="admin-ranking-list"></div>
       </section>
 
+      <!-- DESEMPENHO -->
       <section class="admin-panel" data-panel="desempenho">
         <h2>Desempenho dos alunos</h2>
         <div class="form-group sala-select-admin">
@@ -108,6 +140,7 @@
           </table>
         </div>
       </section>
+
     </main>
   </div>
 

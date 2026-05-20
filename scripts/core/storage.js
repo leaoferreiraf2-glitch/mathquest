@@ -91,6 +91,7 @@ export class DataStore {
       enunciado: questao.enunciado,
       alternativas: questao.alternativas,
       correta: questao.correta,
+      sala: questao.sala ?? null,
     };
     if (!this.useFirebase) {
       const data = readLocal();
@@ -117,6 +118,25 @@ export class DataStore {
     }
     const { doc, deleteDoc } = await $fs();
     await deleteDoc(doc(this.db, "questoes", id));
+  }
+
+  /** Exclui todas as questões de uma sala específica */
+  async deleteQuestoesBySala(sala) {
+    if (!this.useFirebase) {
+      const data = readLocal();
+      data.questoes = data.questoes.filter((q) => q.sala !== sala);
+      writeLocal(data);
+      return 0;
+    }
+    const { collection, query, where, getDocs, deleteDoc, doc } = await $fs();
+    const q = query(collection(this.db, "questoes"), where("sala", "==", sala));
+    const snap = await getDocs(q);
+    let count = 0;
+    for (const d of snap.docs) {
+      await deleteDoc(doc(this.db, "questoes", d.id));
+      count++;
+    }
+    return count;
   }
 
   // ─── ALUNOS ───────────────────────────────────────────────────────────────

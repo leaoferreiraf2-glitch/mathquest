@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Importar Questões — MathQuest</title>
+  <link rel="stylesheet" href="/styles/admin.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧮</text></svg>">
+</head>
+<body>
+
+  <!-- LOGIN (mesmo padrão do admin) -->
+  <div id="login-screen" class="login-screen hidden">
+    <div class="card login-card">
+      <h1>🔐 Área do Professor</h1>
+      <p>MathQuest — Painel administrativo</p>
+      <form id="login-form">
+        <div class="form-group">
+          <label for="admin-password">Senha</label>
+          <input type="password" id="admin-password" class="form-control" placeholder="Senha do professor" required>
+        </div>
+        <button type="submit" class="btn btn--primary btn--lg" style="width:100%">Entrar</button>
+      </form>
+      <p style="text-align:center;margin-top:0.5rem"><a href="/admin/">← Painel</a></p>
+    </div>
+  </div>
+
+  <!-- APP DE IMPORTAÇÃO -->
+  <div id="import-app" class="hidden">
+
+    <header class="imp-header">
+      <div class="imp-header__inner">
+        <a href="/admin/" class="imp-back">← Painel admin</a>
+        <div class="imp-header__title-wrap">
+          <h1 class="imp-title">📥 Importar Questões em Massa</h1>
+          <p class="imp-subtitle">Cole um JSON com múltiplas questões e salve tudo no Firebase de uma vez</p>
+        </div>
+      </div>
+    </header>
+
+    <main class="imp-main">
+
+      <!-- GUIA DE FORMATO -->
+      <div class="card imp-guide">
+        <div class="imp-guide__head">
+          <h3>Formato JSON esperado</h3>
+          <button type="button" id="btn-load-example" class="btn btn--secondary btn--sm">Carregar exemplo</button>
+        </div>
+        <pre class="imp-codeblock">[
+  {
+    "sala": "9A",
+    "nivel": 1,
+    "enunciado": "Quanto é 2²?",
+    "alternativas": ["2", "4", "6", "8"],
+    "correta": 1
+  },
+  {
+    "sala": "9B",
+    "nivel": 2,
+    "enunciado": "Quanto é 3 × 4?",
+    "alternativas": ["10", "12", "14", "16"],
+    "correta": 1
+  }
+]</pre>
+        <div class="imp-fields">
+          <span class="imp-field">sala <small>string — opcional</small></span>
+          <span class="imp-field">nivel <small>1 a 7 — opcional</small></span>
+          <span class="imp-field imp-field--req">enunciado <small>obrigatório</small></span>
+          <span class="imp-field imp-field--req">alternativas <small>array[4] obrigatório</small></span>
+          <span class="imp-field imp-field--req">correta <small>0–3 obrigatório</small></span>
+        </div>
+      </div>
+
+      <!-- FORMULÁRIO -->
+      <div class="card imp-form-card">
+        <div class="imp-form-head">
+          <h3>Cole seu JSON aqui</h3>
+          <div class="imp-form-head__actions">
+            <button type="button" id="btn-clear" class="btn btn--ghost btn--sm">Limpar</button>
+            <button type="button" id="btn-validate" class="btn btn--secondary btn--sm">✓ Validar JSON</button>
+          </div>
+        </div>
+
+        <textarea
+          id="json-input"
+          class="imp-textarea"
+          placeholder='Cole aqui o JSON com suas questões. Exemplo:&#10;[{"sala":"9A","nivel":1,"enunciado":"...","alternativas":["a","b","c","d"],"correta":0}]'
+          spellcheck="false"
+          autocorrect="off"
+          autocapitalize="off"
+        ></textarea>
+
+        <!-- RESULTADO DA VALIDAÇÃO -->
+        <div id="validation-result" class="imp-validation hidden"></div>
+
+        <!-- BARRA DE PROGRESSO -->
+        <div id="import-progress" class="imp-progress hidden">
+          <div class="imp-progress__track">
+            <div id="progress-fill" class="imp-progress__fill" style="width:0%"></div>
+          </div>
+          <p id="progress-text" class="imp-progress__text">Preparando importação...</p>
+        </div>
+
+        <div class="imp-form-foot">
+          <a href="/admin/" class="btn btn--secondary">Cancelar</a>
+          <button type="button" id="btn-import" class="btn btn--primary btn--lg imp-btn-import">
+            <span id="btn-import-icon">📥</span>
+            <span id="btn-import-text">Importar Questões</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- RESULTADO DA IMPORTAÇÃO -->
+      <div id="import-result" class="imp-result hidden"></div>
+
+      <!-- FORMATOS FUTUROS -->
+      <div class="card imp-future">
+        <h4>Outros formatos — em breve</h4>
+        <div class="imp-future__row">
+          <div class="imp-future__item">
+            <span class="imp-future__icon">📄</span>
+            <span>TXT</span>
+            <span class="imp-future__tag">em breve</span>
+          </div>
+          <div class="imp-future__item">
+            <span class="imp-future__icon">📊</span>
+            <span>CSV</span>
+            <span class="imp-future__tag">em breve</span>
+          </div>
+          <div class="imp-future__item">
+            <span class="imp-future__icon">📑</span>
+            <span>PDF</span>
+            <span class="imp-future__tag">em breve</span>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <div id="toast-container" class="toast-container"></div>
+
+  <script type="module">
+    import { ImportController } from "/scripts/admin/importController.js";
+    new ImportController().init();
+  </script>
+</body>
+</html>
