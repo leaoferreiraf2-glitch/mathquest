@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MathQuest — plataforma gamificada de matemática para escolas">
+  <title>MathQuest — Matemática Gamificada</title>
+  <link rel="stylesheet" href="/styles/landing.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧮</text></svg>">
+</head>
+<body>
+  <header class="hero">
+    <nav class="hero__nav">
+      <div class="hero__logo"><span>🧮</span> MathQuest</div>
+      <div class="hero__links">
+        <a href="/jogar/" data-route="jogar">Jogar</a>
+        <a href="/admin/" data-route="admin">Professor</a>
+      </div>
+    </nav>
+    <div class="hero__content">
+      <h1 class="hero__title">Matemática virou aventura</h1>
+      <p class="hero__subtitle">
+        Desafios progressivos, XP, níveis e ranking por turma.
+        Engajamento real para cada aluno, no ritmo de cada um.
+      </p>
+      <div class="hero__cta">
+        <a href="/jogar/" class="btn btn--primary btn--lg" data-route="jogar">INICIAR DESAFIO</a>
+        <a href="/admin/" class="btn btn--secondary btn--lg" data-route="admin">Área do Professor</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="features">
+    <h2 class="features__title">Por que os alunos adoram?</h2>
+    <div class="features__grid">
+      <article class="card feature-card">
+        <div class="feature-card__icon">⚡</div>
+        <h3>XP instantâneo</h3>
+        <p>Feedback imediato a cada acerto. Mais raciocínio, menos chute.</p>
+      </article>
+      <article class="card feature-card">
+        <div class="feature-card__icon">🏆</div>
+        <h3>Ranking por sala</h3>
+        <p>Competição saudável entre colegas da mesma turma.</p>
+      </article>
+      <article class="card feature-card">
+        <div class="feature-card__icon">📈</div>
+        <h3>7 níveis progressivos</h3>
+        <p>Do básico ao avançado, incluindo padrão SAEB e Prova Brasil.</p>
+      </article>
+      <article class="card feature-card">
+        <div class="feature-card__icon">📱</div>
+        <h3>100% responsivo</h3>
+        <p>Funciona perfeitamente no celular, tablet e computador.</p>
+      </article>
+    </div>
+  </section>
+
+  <footer class="footer">
+    MathQuest © 2026 — Plataforma educacional gamificada · Firebase + Vercel
+  </footer>
+  <script type="module">
+    import { applyRouteLinks } from "/scripts/config/routes.js";
+    applyRouteLinks();
+  </script>
+</body>
+</html>

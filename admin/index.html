@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin — MathQuest</title>
+  <link rel="stylesheet" href="/styles/admin.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧮</text></svg>">
+</head>
+<body>
+  <div id="login-screen" class="login-screen">
+    <div class="card login-card">
+      <h1>🔐 Área do Professor</h1>
+      <p>MathQuest — Painel administrativo</p>
+      <form id="login-form">
+        <div class="form-group">
+          <label for="admin-password">Senha</label>
+          <input type="password" id="admin-password" class="form-control" placeholder="Senha do professor" required>
+        </div>
+        <button type="submit" class="btn btn--primary btn--lg" style="width:100%">Entrar</button>
+      </form>
+      <p style="text-align:center;margin-top:1rem;font-size:0.85rem;color:#64748b">
+        Senha padrão: <code>professor2024</code> (altere em firebase/config.js)
+      </p>
+      <p style="text-align:center;margin-top:0.5rem"><a href="/">← Início</a></p>
+    </div>
+  </div>
+
+  <div id="admin-app" class="admin-layout hidden">
+    <aside class="admin-sidebar">
+      <div class="admin-sidebar__brand">🧮 MathQuest</div>
+      <ul class="admin-nav">
+        <li><button type="button" data-panel="dashboard" class="active">Dashboard</button></li>
+        <li><button type="button" data-panel="salas">Salas</button></li>
+        <li><button type="button" data-panel="questoes">Questões</button></li>
+        <li><button type="button" data-panel="ranking">Ranking</button></li>
+        <li><button type="button" data-panel="desempenho">Desempenho</button></li>
+      </ul>
+      <p style="margin-top:1.5rem"><a href="/jogar/" style="color:rgba(255,255,255,0.6);font-size:0.85rem">→ Área do aluno</a></p>
+      <button type="button" id="btn-logout" class="btn btn--ghost" style="margin-top:1rem;color:rgba(255,255,255,0.7);width:100%">Sair</button>
+    </aside>
+
+    <main class="admin-main">
+      <section class="admin-panel admin-panel--active" data-panel="dashboard">
+        <h2>Dashboard</h2>
+        <div class="stats-grid">
+          <div class="stat-card"><div class="stat-card__value" id="dash-alunos">0</div><div class="stat-card__label">Alunos</div></div>
+          <div class="stat-card"><div class="stat-card__value" id="dash-salas">0</div><div class="stat-card__label">Salas</div></div>
+          <div class="stat-card"><div class="stat-card__value" id="dash-questoes">0</div><div class="stat-card__label">Questões</div></div>
+          <div class="stat-card"><div class="stat-card__value" id="dash-xp">0</div><div class="stat-card__label">XP total</div></div>
+        </div>
+        <p class="empty-state">Use o menu para gerenciar salas, questões e acompanhar o ranking.</p>
+      </section>
+
+      <section class="admin-panel" data-panel="salas">
+        <h2>Salas / Turmas</h2>
+        <div class="admin-toolbar">
+          <button type="button" id="btn-add-sala" class="btn btn--primary">+ Nova sala</button>
+        </div>
+        <table class="data-table" id="table-salas">
+          <thead><tr><th>Nome</th><th>Ações</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </section>
+
+      <section class="admin-panel" data-panel="questoes">
+        <h2>Questões</h2>
+        <div class="admin-toolbar">
+          <button type="button" id="btn-add-questao" class="btn btn--primary">+ Nova questão</button>
+        </div>
+        <div style="overflow-x:auto">
+          <table class="data-table" id="table-questoes">
+            <thead><tr><th>Nível</th><th>Ordem</th><th>Enunciado</th><th>Ações</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="admin-panel" data-panel="ranking">
+        <h2>Ranking por sala</h2>
+        <div class="form-group sala-select-admin">
+          <label for="filter-sala-rank">Filtrar turma</label>
+          <select id="filter-sala-rank" class="form-control"></select>
+        </div>
+        <div id="admin-ranking-list"></div>
+      </section>
+
+      <section class="admin-panel" data-panel="desempenho">
+        <h2>Desempenho dos alunos</h2>
+        <div class="form-group sala-select-admin">
+          <label for="filter-sala-desempenho">Filtrar turma</label>
+          <select id="filter-sala-desempenho" class="form-control"></select>
+        </div>
+        <div style="overflow-x:auto">
+          <table class="data-table" id="table-desempenho">
+            <thead>
+              <tr>
+                <th>Aluno</th>
+                <th>Sala</th>
+                <th>XP</th>
+                <th>Nível</th>
+                <th>Fase</th>
+                <th>Tentativas</th>
+                <th>Acertos 1ª</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module">
+    import { AdminController } from "/scripts/admin/adminController.js";
+    new AdminController().init();
+  </script>
+</body>
+</html>

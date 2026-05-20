@@ -1,0 +1,25 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Salas — leitura e escrita abertas (plataforma escolar sem autenticação)
+    match /salas/{salaId} {
+      allow read, write: if true;
+    }
+
+    // Questões
+    match /questoes/{questaoId} {
+      allow read, write: if true;
+    }
+
+    // Alunos / progresso / ranking
+    match /alunos/{alunoId} {
+      allow read, write: if true;
+    }
+
+    // Configuração geral
+    match /config/{doc} {
+      allow read, write: if true;
+    }
+  }
+}

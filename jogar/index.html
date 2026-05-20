@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jogar — MathQuest</title>
+  <link rel="stylesheet" href="/styles/game.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧮</text></svg>">
+</head>
+<body>
+  <div class="app-shell">
+    <header id="game-header" class="game-header hidden">
+      <div class="game-header__stats">
+        <div class="stat-pill stat-pill--xp">
+          <span class="stat-pill__label">XP Total</span>
+          <span class="stat-pill__value" id="stat-xp">0</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-pill__label">Nível</span>
+          <span class="stat-pill__value" id="stat-nivel">1</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-pill__label">Fase</span>
+          <span class="stat-pill__value" id="stat-fase">1/35</span>
+        </div>
+      </div>
+      <div class="progress-wrap">
+        <div id="progress-container"></div>
+      </div>
+    </header>
+
+    <section class="screen screen--active" data-screen="lobby">
+      <div class="card lobby-card">
+        <div class="lobby-mascot">🎯</div>
+        <h1>MathQuest</h1>
+        <p>Entre com seu nome e turma para começar os desafios!</p>
+        <div class="form-group">
+          <label for="player-name">Nome completo</label>
+          <input type="text" id="player-name" class="form-control" placeholder="Ex: João Pedro Silva" autocomplete="name">
+        </div>
+        <div class="form-group">
+          <label for="sala-select">Turma / Sala</label>
+          <select id="sala-select" class="form-control"></select>
+        </div>
+        <button type="button" id="btn-start" class="btn btn--primary btn--lg" style="width:100%">INICIAR DESAFIO</button>
+        <button type="button" id="btn-ranking" class="btn btn--ghost" style="width:100%;margin-top:0.75rem">Ver ranking da turma</button>
+      </div>
+      <p style="text-align:center;margin-top:1rem">
+        <a href="/">← Voltar ao início</a>
+      </p>
+    </section>
+
+    <section class="screen" data-screen="game">
+      <div class="card question-card">
+        <div class="level-badge" id="level-badge"></div>
+        <p class="question-card__enunciado" id="question-text"></p>
+        <div class="alternatives" id="alternatives"></div>
+      </div>
+    </section>
+
+    <section class="screen rank-screen" data-screen="ranking">
+      <h2>🏆 Ranking da turma</h2>
+      <div id="ranking-list"></div>
+      <button type="button" id="btn-back-lobby" class="btn btn--secondary" style="margin-top:1rem;width:100%">Voltar</button>
+    </section>
+
+    <section class="screen" data-screen="victory">
+      <div class="card victory">
+        <div class="victory__emoji">🎉</div>
+        <h2>Parabéns, campeão!</h2>
+        <p>Você completou todos os 35 desafios!</p>
+        <p class="victory__xp" id="victory-xp">0 XP</p>
+        <p id="victory-nivel">Nível 7</p>
+        <button type="button" id="btn-continue" class="btn btn--primary btn--lg">Ver ranking</button>
+        <button type="button" id="btn-restart" class="btn btn--ghost" style="margin-top:0.5rem">Jogar de novo</button>
+      </div>
+    </section>
+  </div>
+
+  <div id="xp-popup" class="xp-popup" aria-hidden="true"></div>
+
+  <script type="module">
+    import { GameController } from "/scripts/game/gameController.js";
+    new GameController().init();
+  </script>
+</body>
+</html>
